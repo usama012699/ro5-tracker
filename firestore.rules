@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Projects, tasks, meetings, client data and work hours: the team password.
+    match /{col}/{id} {
+      allow read, write: if request.auth != null
+        && request.auth.token.email == 'team@ro5-studio.example'
+        && col in ['people', 'projects', 'tasks', 'logs', 'meetings', 'files', 'shifts'];
+    }
+    // Money: only the money password.
+    match /money/{id} {
+      allow read, write: if request.auth != null
+        && request.auth.token.email == 'money@ro5-studio.example';
+    }
+  }
+}
